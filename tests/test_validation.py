@@ -128,3 +128,37 @@ def test_non_string_context_value_fails():
 
 def test_context_must_be_an_object():
     assert not is_valid_report(make_report(supplier_context="Taiwan"))
+
+
+def test_findings_schema_is_the_categories_and_identity_check_with_refs_inlined():
+    import json
+
+    from risk_scanner.validation import findings_schema
+
+    schema = findings_schema()
+    assert schema["required"] == ["categories", "identity_check"]
+    assert set(schema["properties"]["categories"]["properties"]) == {
+        "labor", "environmental", "sanctions", "financial", "legal"
+    }
+    assert "$ref" not in json.dumps(schema)
+
+
+def test_findings_errors_is_empty_for_a_good_submission_and_explains_a_bad_one():
+    from risk_scanner.validation import findings_errors
+
+    good = {
+        "categories": {n: {"status": "Unknown", "findings": []} for n in
+                       ("labor", "environmental", "sanctions", "financial", "legal")},
+        "identity_check": {"status": "Unverified", "note": "No context."},
+    }
+    assert findings_errors(good) == []
+
+    bad = {"categories": {"labor": {"status": "Maybe", "findings": []}}, "identity_check": {"status": "Confirmed"}}
+    problems = " | ".join(findings_errors(bad))
+    assert "labor/status" in problems and "identity_check" in problems and "legal" in problems
+
+
+def test_findings_errors_are_capped():
+    from risk_scanner.validation import findings_errors
+
+    assert len(findings_errors({"categories": {}, "identity_check": {}, "extra": 1}, limit=2)) <= 2

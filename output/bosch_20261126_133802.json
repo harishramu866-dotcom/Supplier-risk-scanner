@@ -1,0 +1,447 @@
+{
+  "supplier_name": "Bosch",
+  "queries": {
+    "labor": [
+      "Robert Bosch GmbH labor violation OR strike OR IG Metall dispute",
+      "Bosch forced labor OR child labor supply chain allegations",
+      "Bosch layoffs OR job cuts OR works council conflict workers protest"
+    ],
+    "environmental": [
+      "Robert Bosch GmbH environmental fine OR pollution violation OR contamination",
+      "Bosch diesel emissions cheating defeat device penalty",
+      "Bosch Group environmental compliance investigation regulator"
+    ],
+    "sanctions": [
+      "Bosch sanctions evasion OR export control violation Russia components",
+      "Robert Bosch GmbH OFAC OR EU sanctions list OR BIS entity list",
+      "Germany sanctions enforcement Bosch investigation export ban"
+    ],
+    "financial": [
+      "Robert Bosch GmbH profit warning OR loss OR restructuring charge",
+      "Bosch credit rating downgrade OR debt OR liquidity",
+      "Bosch Group earnings decline results insolvency division"
+    ],
+    "legal": [
+      "Robert Bosch GmbH lawsuit OR settlement OR class action",
+      "Bosch antitrust OR cartel investigation fine European Commission",
+      "Bosch criminal probe OR prosecutors raid OR bribery corruption allegations"
+    ]
+  },
+  "raw_results": {
+    "labor": {
+      "Robert Bosch GmbH labor violation OR strike OR IG Metall dispute": [
+        {
+          "title": "Audi, BMW plants face strikes as German workers escalate wage dispute- Moneycontrol.com",
+          "snippet": "Employers are seeking greater flexibility in labor costs and working hours, while the IG Metall union is pushing for higher pay and commitments to protect investment and jobs at domestic factories. IG Metall will halt production Friday at Audi\u2019s main Ingolstadt plant and BMW factories in Munich, Dingolfing and Landshut, it said Thursday. Workers at sites operated by Robert Bosch GmbH, ZF Friedrichshafen AG and other industrial firms in Bavaria are also set to walk out for a full day.",
+          "url": "https://www.moneycontrol.com/news/business/audi-bmw-plants-face-strikes-as-german-workers-escalate-wage-dispute-14085174.html"
+        },
+        {
+          "title": "Audi and BMW plants face strikes as German union escalates wage fight | Irish Independent",
+          "snippet": "IG Metall will halt production on Friday at Audi\u2019s main Ingolstadt plant and BMW factories in Munich, Dingolfing and Landshut, it said on Thursday. ... Workers at sites operated by Robert Bosch GmbH, ZF Friedrichshafen AG and other industrial firms in Bavaria are also set to walk out for a full day.",
+          "url": "https://www.independent.ie/business/world/audi-and-bmw-plants-face-strikes-as-german-union-escalates-wage-fight/a/164818262.html"
+        },
+        {
+          "title": "German metal, electrical sectors hit in strike over pay",
+          "snippet": "In neighbouring Bavaria, Friday&#x27;s ... for a full day at three BMW plants and at Audi in Ingolstadt. <strong>Several Bosch and ZF plants are also set to be shut down</strong>....",
+          "url": "https://www.yahoo.com/news/world/articles/german-metal-electrical-sectors-hit-171830491.html"
+        },
+        {
+          "title": "TRT World - German industrial workers launch first full-day warning strikes in eight years",
+          "snippet": "(FILE) / AFP \u00b7 Germany&#x27;s largest industrial union, IG Metall, launched 24-hour warning strikes on Friday, <strong>escalating a dispute over wages and job security after three rounds of negotiations failed to secure an agreement</strong>.",
+          "url": "https://www.trtworld.com/article/0978127b5d4a"
+        },
+        {
+          "title": "25,000 protest against mass redundancies at Bosch in Germany - World Socialist Web Site",
+          "snippet": "Despite his social commitments, Bosch was a right-wing social democrat and capitalist. In response to a strike at the Bosch metalworks in Feuerbach, <strong>he closed the plant in March 1913 and sacked 3,700 workers</strong>.",
+          "url": "https://www.wsws.org/en/articles/2024/03/24/wwwo-m24.html"
+        }
+      ],
+      "Bosch forced labor OR child labor supply chain allegations": [
+        {
+          "title": "are Trademarks of Robert Bosch GmbH, Germany Robert Bosch Inc.",
+          "snippet": "reporting requirements for entities pursuant to the Fighting Against Forced \u00b7 Labour and Child Labour in Supply Chains Act, SC 2023, c 9 (the \u201cAct\u201d).",
+          "url": "https://www.bosch.ca/media/en/accessibility_policy/rbca-annual-report-forced-labour.pdf"
+        },
+        {
+          "title": "Annual Report Pursuant to the Fighting Against Forced ...",
+          "snippet": "a comprehensive review of its supply chains and business activities in the ... BSH Home Appliances Ltd. is subject to various policies and procedures that are \u00b7 applicable to all subsidiaries of the BSH group. These policies and procedures include \u00b7 due diligence processes in relation to forced labour and child labour.",
+          "url": "https://media3.bosch-home.com/Documents/25066548_BSH_Home_Appliances_Ltd_2023_ForcedLabourandChildLabour_inSupplyChainsAct_CA.pdf"
+        },
+        {
+          "title": "Annual Report Pursuant to the Fighting Against",
+          "snippet": "Has the entity identified parts of its activities and supply \u00b7 chains that carry a risk of forced labour or child labour",
+          "url": "https://media3.bosch-home.com/Documents/27003921_BSH_Home_Appliances_Ltd_2024_ForcedLabourandChildLabour_inSupplyChainsAct_CA.pdf"
+        },
+        {
+          "title": "Declaration of Principles on Human Rights | Bosch Group 1 | 6",
+          "snippet": "In Bosch&#x27;s direct sphere of influence, the results of the risk ... We also subject our supply chains to regular risk analyses, at least once a year. In the abstract risk analysis of our direct \u00b7 suppliers, we are guided by established, international indexes such as the Human Development Index, the Global Slavery \u00b7 Index, the Child Labour Index and the Environmental Performance Index.",
+          "url": "https://media3.bsh-group.com/Documents/28256292_Declaration_of_Principles_on_Human_Rights_122025.pdf"
+        },
+        {
+          "title": "23 Brands Suspected of Supply Chains Linked to Chinese Forced Labor - Business Insider",
+          "snippet": "If you&#x27;re buying a car, electronics, clothing, or beverages from one of dozens of major household names, you could be buying products made in part by forced labor in the Xinjiang region of China. That&#x27;s despite efforts by companies over the past year to diversify their supply chains and comply with the Uyghur Forced Labor Prevention Act.",
+          "url": "https://www.businessinsider.com/companies-brands-china-supply-chains-illegal-forced-labor-2022-12"
+        }
+      ],
+      "Bosch layoffs OR job cuts OR works council conflict workers protest": [
+        {
+          "title": "Rebellion begins against IG Metall union at Bosch in Germany - World Socialist Web Site",
+          "snippet": "The deputy chair of the works council, Andreas Reimer, claims to know nothing about this. Bosch declares that the company aims to become competitive again through the job cuts. In order to reduce costs, production of steering systems for commercial vehicles is being relocated to Hungary\u2013with the support of IG Metall. Resistance to this policy and to the role of IG Metall, which millions of workers are currently experiencing first hand, has already erupted at Bosch in Schw\u00e4bisch Gm\u00fcnd.",
+          "url": "https://www.wsws.org/en/articles/2025/11/28/uptq-n28.html"
+        },
+        {
+          "title": "Bosch in Germany: IG Metal trade union cracks down on opposition workers - World Socialist Web Site",
+          "snippet": "The same rigged game is being played ... and <strong>the works council protest meekly and negotiate \u201chard,\u201d only to then sell the reduction of a slightly smaller number of jobs as \u201cacceptable,\u201d \u201csecuring the location\u201d or even as a \u201crescue.\u201d</strong>...",
+          "url": "https://www.wsws.org/en/articles/2026/03/05/2763-m05.html"
+        },
+        {
+          "title": "Bosch to cut half its workforce in Nuremberg - electrive.com",
+          "snippet": "A possible job cut in Nuremberg has been on the table for months; <strong>the workforce had already protested against this on 21 September during the nationwide Automobil-Aktionstag der IG Metall (DE).</strong>",
+          "url": "https://www.electrive.com/2026/09/29/bosch-to-cut-half-its-workforce-in-nuremberg/"
+        },
+        {
+          "title": "25,000 protest against mass redundancies at Bosch in Germany - World Socialist Web Site",
+          "snippet": "<strong>Over 25,000 Bosch employees protested across Germany last week against the planned massive job cuts at the company</strong>. More than 10,000 gathered outside the company headquarters in Gerlingen near Stuttgart.",
+          "url": "https://www.wsws.org/en/articles/2024/03/24/wwwo-m24.html"
+        },
+        {
+          "title": "Works council blackmails Bosch workers in Schw\u00e4bisch Gm\u00fcnd, Germany - World Socialist Web Site",
+          "snippet": "That was the only way to remain \u201ccompetitive\u201d and prevent further job cuts and the relocation of the plant, they say. <strong>10,000 protest against job cuts at Bosch in Gerlingen near Stuttgart in March 2024</strong>",
+          "url": "https://www.wsws.org/en/articles/2026/05/25/usct-m25.html"
+        }
+      ]
+    },
+    "environmental": {
+      "Robert Bosch GmbH environmental fine OR pollution violation OR contamination": [
+        {
+          "title": "Robert Bosch - Violation Tracker - Good Jobs First",
+          "snippet": "Violation Tracker, produced by the Corporate Research Project of Good Jobs First, is a wide-ranging database on misconduct by large and small corporations throughout the United States.",
+          "url": "https://violationtracker.goodjobsfirst.org/parent/robert-bosch"
+        },
+        {
+          "title": "Germany Fines Bosch \u20ac90M Over Emissions Scandal - Law360",
+          "snippet": "German prosecutors on Thursday said they have imposed a <strong>\u20ac90 million ($100.6 million)</strong> fine against automotive supplier Robert Bosch GmbH for breaching supervision duties in connection with the diesel emissions cheating scandal.",
+          "url": "https://www.law360.com/articles/1162501/germany-fines-bosch-90m-over-emissions-scandal"
+        },
+        {
+          "title": "Germany's Bosch fined $100M over diesel scandal",
+          "snippet": "German prosecutors have fined auto components and technology company Robert Bosch GmbH <strong>90 million euros ($100 million)</strong> over its role in the diesel emissions scandal that erupted at Volkswagen in 2015.",
+          "url": "https://cnycentral.com/news/auto-matters/germanys-bosch-fined-100m-over-diesel-scandal"
+        },
+        {
+          "title": "Germany's Bosch fined $100 million over diesel scandal | AP News",
+          "snippet": "German prosecutors have fined auto components and technology company Robert Bosch GmbH <strong>90 million euros ($100 million)</strong> over its role in the diesel emissions scandal that erupted at Volkswagen in 2015.",
+          "url": "https://apnews.com/article/1a9127e6a4a0471097ffa8a439f6530c"
+        },
+        {
+          "title": "Violation Tracker",
+          "snippet": "Current Parent Company Name: Robert Bosch Ownership Structure: privately held Headquartered in: Germany Major Industry: automotive parts Specific Industry: automotive parts Penalty total since 2000 for companies currently owned: $671,901,593 Number of records: 47",
+          "url": "https://violationtracker.goodjobsfirst.org/?order=company&parent=robert-bosch&sort="
+        }
+      ],
+      "Bosch diesel emissions cheating defeat device penalty": [
+        {
+          "title": "Supplier\u2019s Role Shows Breadth of VW\u2019s Deceit - The New York Times",
+          "snippet": "Bosch, on Wednesday, agreed to pay consumers in the United States <strong>$327.5 million</strong> as compensation for its role in devising the software. Volkswagen admitted that 11 million of its vehicles were equipped with software that was used to cheat on ...",
+          "url": "https://www.nytimes.com/2017/02/01/business/bosch-vw-diesel-settlement.html"
+        },
+        {
+          "title": "Study of VW's Cheating on Diesels Examines Role of Bosch Code | IndustryWeek",
+          "snippet": "U.S. vehicle owners accused Bosch of conspiring with the automaker to develop and conceal the defeat device software. In 2008, Bosch also asked VW to shield it from legal liability stemming from the use of its software, lawyers representing owners of VW diesels claimed in court filings last September. Bosch declined to comment on the letter at the time. The Bosch-copyrighted schematics, reproduced in the study, diagram how the VW vehicles detected when they were being tested and limited pollution emissions to permissible levels.",
+          "url": "https://www.industryweek.com/the-economy/article/22019248/study-of-vws-cheating-on-diesels-examines-role-of-bosch-code"
+        },
+        {
+          "title": "Bosch pays 90-million-euro fine over diesel scandal",
+          "snippet": "... German auto parts supplier Bosch was on Thursday ordered by prosecutors to pay a fine of <strong>\u20ac90 million ($100 million)</strong> over its role supplying components in the &quot;Dieselgate&quot; emissions cheating scandal.",
+          "url": "https://www.dw.com/en/bosch-pays-90-million-euro-fine-over-diesel-scandal/a-48843405"
+        },
+        {
+          "title": "Bosch agrees to pay $25 mln to settle California diesel emissions probe | Reuters",
+          "snippet": "Volkswagen admitted in 2015 to using illegal software to cheat U.S. pollution tests, pleaded guilty as part of a <strong>$4.3 billion</strong> settlement reached with the Justice Department that overall cost the German automaker more than $30 billion in fines, ...",
+          "url": "https://www.reuters.com/business/autos-transportation/bosch-agrees-pay-25-mln-settle-california-diesel-emissions-probe-2022-11-07/"
+        },
+        {
+          "title": "Attorney General Bonta, California Air Resources Board Announce $25 Million Settlement with Bosch Over Emission Cheating Scandal | State of California - Department of Justice - Office of the Attorney General",
+          "snippet": "As part of today&#x27;s settlement, Bosch will be required to pay <strong>$25 million</strong> and comply with significant injunctive terms, including implementation of substantially enhanced compliance policies and procedures and required reporting to the Attorney ...",
+          "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-california-air-resources-board-announce-25-million"
+        }
+      ],
+      "Bosch Group environmental compliance investigation regulator": [
+        {
+          "title": "nyag-bosch-consent-judgment.pdf - New York Attorney General",
+          "snippet": "(\u201cECL\u201d), which protects New York\u2019s air quality from pollution, and its implementing regulations \u00b7 found at 6 NYCRR Parts 200 et seq.; and Executive Law \u00a7 63(12); WHEREAS, New York, along with the Attorneys General and (where relevant) the \u00b7 various environmental enforcement agencies of 49 other States, Commonwealths, and territories \u00b7 formed the Multistate Working Group to investigate Bosch in connection with the emissions of",
+          "url": "https://ag.ny.gov/sites/default/files/nyag-bosch-consent-judgment.pdf"
+        },
+        {
+          "title": "Bosch sustainability report 2022",
+          "snippet": "Special-ists in the corporate departments are responsible for implementing corporate governance in their respective areas of responsibility, such as anticorruption, antitrust law, money laundering, labor and social legislation, product compliance, fire prevention, and environmental protection. The compliance committee supports the implementation of the Bosch Group\u2019s CMS and coordinates compliance issues. In addition, it contributes to the risk-based fur-ther development of the CMS, for example by assessing the regulatory environment and other developments to identify new compliance risks.",
+          "url": "https://assets.bosch.com/media/global/sustainability/reporting_and_data/2022/bosch-sustainability-report-2022.pdf"
+        },
+        {
+          "title": "Reporting possible violations and processing reports",
+          "snippet": "\uf084Mail Robert Bosch GmbH, Compliance Management \u2013 Investigations C/CMI, Postbox 10 60 50, 70049 Stuttgart, ... Possible violations of applicable law or of internal regulations can be reported. In addition, possible violations by business \u00b7 partners can also be reported, in particular the behaviors of suppliers with human rights related or environmental...",
+          "url": "https://assets.bosch.com/media/global/bosch_group/compliance/principles-reporting-possible-violations-and-processing-reports-at-bosch.pdf"
+        },
+        {
+          "title": "Environmental group alleges carmakers, Bosch deliberately manipulated emissions | Reuters",
+          "snippet": "Audi, Volkswagen (VOWG_p.DE), opens ... technology which they knew from the beginning violated regulatory compliance, <strong>Environmental Action Germany (DUH)</strong> said at a press conference, citing internal industry documents leaked to it this ...",
+          "url": "https://www.reuters.com/business/autos-transportation/environmental-group-alleges-carmakers-bosch-deliberately-manipulated-emissions-2022-11-17/"
+        },
+        {
+          "title": "Bosch sustainability report 2025",
+          "snippet": "We make responsible decisions and take into account the impact on society and the environment (see \u201cCorporate governance | Compliance\u201d). ... Bosch handles the personal data of associates, customers and end users in a responsible manner and protects this data accordingly. To this end, we use a combined information security and data protection management system (ISMS/DPMS) (see \u201cSocial | Cybersecurity, information security and data protection\u201d). ... Internal regulations define the principles and re-quirements for sustainability and EHS (Environment, Health, Safety) in the Bosch Group and specify the organization and responsibilities.",
+          "url": "https://assets.bosch.com/media/global/sustainability/reporting_and_data/2025/bosch-sustainability-report-2025.pdf"
+        }
+      ]
+    },
+    "sanctions": {
+      "Bosch sanctions evasion OR export control violation Russia components": [
+        {
+          "title": "Bosch probed over Russia sanctions violations \u2014 report",
+          "snippet": "At issue is the export of so-called <strong>dual-use products</strong>, which can be used for military and civilian purposes, which were restricted by the EU after Russia annexed the Ukrainian region of Crimea in 2014.",
+          "url": "https://www.dw.com/en/bosch-faces-probe-over-possible-russia-sanctions-violations-report/a-61173586"
+        },
+        {
+          "title": "Germany probes some Bosch exports to Russia, Der Spiegel says | Reuters",
+          "snippet": "It earlier said it had <strong>suspended deliveries of truck components inside Russia and to Russian customers partly because of indications its products were being used for non-civilian purposes in violation of local contracts</strong>.",
+          "url": "https://www.reuters.com/business/germany-probes-possible-exports-dual-use-goods-by-bosch-spiegel-2022-03-18/"
+        },
+        {
+          "title": "German-made components found in Russian drones despite EU sanctions | Euronews",
+          "snippet": "The analysis shows that these components reach Russia via a network of intermediaries and trading companies. The study also suggests that the EU&#x27;s current sanctions regime often targets individual companies, while broader trading networks - including illicit firms and distributors - remain beyond the reach of sanctions. This enables export controls to be circumvented and allows the continued supply of technologies that bolster Russia&#x27;s military-industrial complex.",
+          "url": "https://www.euronews.com/2026/04/21/german-made-components-found-in-russian-drones-despite-eu-sanctions"
+        },
+        {
+          "title": "How A Russian Fighter-Jet Manufacturer Continued To Import Western Aviation Parts Despite Sanctions",
+          "snippet": "&quot;It is our goal to prevent Bosch products from being used in a way that violates sanctions at the end of the direct or indirect supply chain within our sphere of influence.&quot; Vladimir Milov, a former deputy Russian energy minister who is now an outspoken critic of the Kremlin, asserted that &quot;European and generally Western business does not want sanctions against Russia&quot; and &quot;are looking for any opportunities to supply something, finding legal loopholes.&quot;",
+          "url": "https://www.rferl.org/a/russia-war-sanctions-western-aircraft-parts/32790317.html"
+        },
+        {
+          "title": "Bosch faces probe over possible Russia sanctions violations - Times of Oman",
+          "snippet": "The probe follows a claim by a Ukrainian minister that <strong>Bosch parts have turned up in Russian military vehicles used in the invasion of Ukraine</strong>. At issue is the export of so-called dual-use products, which can be used for military and civilian ...",
+          "url": "https://cdn.timesofoman.com/article/114492-bosch-faces-probe-over-possible-russia-sanctions-violations"
+        }
+      ],
+      "Robert Bosch GmbH OFAC OR EU sanctions list OR BIS entity list": [
+        {
+          "title": "Sanctions List Search",
+          "snippet": "We cannot provide a description for this page right now",
+          "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=44265"
+        },
+        {
+          "title": "OFAC - Sanctions List Site",
+          "snippet": "Office of Foreign Assets Control&#x27;s Sanctions List Site",
+          "url": "https://sanctionslist.ofac.treas.gov/Home/SdnList"
+        },
+        {
+          "title": "ROBERT BOSCH - Supplier Risk & Trade Profile | Tarifflo",
+          "snippet": "Trigram screen against OFAC SDN, ... Project. Proximity score: 100 / 100. Robert Bosch registered <strong>zero sanctions watchlist hits and zero suppliers with Uyghur Forced Labor Prevention Act (UFLPA) exposure in Q1 2026</strong>....",
+          "url": "https://www.tarifflo.com/trade-data/robert-bosch-99f7ca"
+        },
+        {
+          "title": "Sanctions List Search Tool | Office of Foreign Assets Control",
+          "snippet": "This consolidated list includes the Foreign Sanctions Evaders List, the Sectoral Sanctions Identifications List, the List of Foreign Financial Institutions Subject to Correspondent Account or Payable-Through Account Sanctions, the Non-SDN Palestinian Legislative Council List, the Non-SDN Menu-Based Sanctions List, and the Non-SDN Communist Chinese Military Companies List.",
+          "url": "https://ofac.treasury.gov/sanctions-list-search-tool"
+        },
+        {
+          "title": "Sanctions List Service | Office of Foreign Assets Control",
+          "snippet": "The below cards can be used to access different parts of the Sanctions List Service (SLS) application. Published by OFAC, the SDN list <strong>contains the names of individuals, entities and groups designated by OFAC as well as the listing of maritime vessels and aircraft that are blocked by OFAC</strong>.",
+          "url": "https://ofac.treasury.gov/sanctions-list-service"
+        }
+      ],
+      "Germany sanctions enforcement Bosch investigation export ban": [
+        {
+          "title": "Germany probes some Bosch exports to Russia, Der Spiegel says | Reuters",
+          "snippet": "BERLIN, March 18 (Reuters) - <strong>Germany&#x27;s economy ministry has launched an investigation into whether engineering group Bosch (ROBG.UL) violated an export ban on goods that can be used for both civilian and military purposes</strong>, Der Spiegel magazine ...",
+          "url": "https://www.reuters.com/business/germany-probes-possible-exports-dual-use-goods-by-bosch-spiegel-2022-03-18/"
+        },
+        {
+          "title": "Bosch Pays $36M on Export Control Fails - Radical Compliance",
+          "snippet": "On one occasion in 2020, \u201cBosch\u2019s trade compliance personnel in Germany drafted a general yet inaccurate response\u201d to one business partner\u2019s inquiry. Another time in 2023, one of BST\u2019s suppliers told BST that it couldn\u2019t use that supplier\u2019s components in any goods sold BST to Huawei. The supplier cited the FDPR and even mentioned another export controls enforcement action against Seagate Technology for similar offenses of exports into China.",
+          "url": "https://www.radicalcompliance.com/2026/06/18/bosch-pays-36m-on-export-control-fails/"
+        },
+        {
+          "title": "Bosch Becomes First Company to Receive DOJ Declination Under New Corporate Enforcement Policy",
+          "snippet": "Highlights On June 17, German ... enforcement policy. <strong>Bosch agreed to pay $36 million to settle allegations it improperly exported technology products to sanctioned Chinese company Huawei Technologies Co</strong>....",
+          "url": "https://natlawreview.com/article/bosch-becomes-first-company-receive-doj-declination-under-new-corporate-enforcement"
+        },
+        {
+          "title": "Germany probes some Bosch exports to Russia, Der Spiegel says | Euronews",
+          "snippet": "BERLIN -<strong>Germany&#x27;s economy ministry has launched an investigation into whether engineering group Bosch violated an export ban on goods that can be used for both civilian and military purposes</strong>, Der Spiegel magazine reported on Friday.",
+          "url": "https://www.euronews.com/next/2022/03/18/ukraine-crisis-germany-r-bosch"
+        },
+        {
+          "title": "Bosch Becomes First Company to Receive DOJ Declination Under New Corporate Enforcement Policy | Barnes & Thornburg",
+          "snippet": "<strong>Bosch agreed to pay $36 million to settle allegations it improperly exported technology products to sanctioned Chinese company Huawei Technologies Co.</strong> Ltd. (Huawei). The declination underscores the significant benefits available to companies ...",
+          "url": "https://btlaw.com/en/insights/alerts/2026/bosch-becomes-first-company-to-receive-doj-declination-under-new-corporate-enforcement-policy"
+        }
+      ]
+    },
+    "financial": {
+      "Robert Bosch GmbH profit warning OR loss OR restructuring charge": [
+        {
+          "title": "After Its First Loss in a Decade of \u20ac400 Million and 22,000 Planned Job Cuts, Bosch\u2019s Turnaround Hinges on China",
+          "snippet": "Yet it was not a collapse in core operations that dragged the year into a loss. The immediate cause was a <strong>\u20ac2.7 billion</strong> restructuring charge for an additional 13,000 job cuts in the automotive business.",
+          "url": "https://chinacompass.substack.com/p/after-its-first-loss-in-a-decade"
+        },
+        {
+          "title": "2025 Bosch annual report",
+          "snippet": "Since it was established in 1964, Robert Bosch Stiftung GmbH, a company with limited liability and a charitable pur-pose, has been carrying on the company founder\u2019s public welfare endeavors. For more than 60 years, it has been mak-ing a contribution to a just and sustainable future with the funding it provides. It is non-profit, independent, and non-partisan.",
+          "url": "https://assets.bosch.com/media/global/bosch_group/our_figures/pdf/bosch-annual-report-2025.pdf"
+        },
+        {
+          "title": "Bosch to miss 2025 sales target, Manager Magazin reports | Reuters",
+          "snippet": "Last week, CEO Stefan Hartung told German newspaper Die Zeit that <strong>the company expected a slump in 2025 earnings due to tariff and restructuring costs</strong>. Bosch will not reach its long-term target of an operating margin of at least 7% before 2027, ...",
+          "url": "https://www.reuters.com/business/bosch-miss-sales-earnings-targets-manager-magazin-reports-2026-01-15/"
+        },
+        {
+          "title": "Robert Bosch GmbH FY2025 Financial Results Revenue Growth and Profit Decline Analysis",
+          "snippet": "Bosch\u2019s profitability declined mainly due to restructuring costs, particularly in its Mobility division and German operations. The company set aside <strong>\u20ac2.7 billion</strong> for structural changes and workforce reductions.",
+          "url": "https://globalautoinsight.com/news/robert-bosch-gmbh-fy2025-revenue-profit-analysis"
+        },
+        {
+          "title": "Bosch flags further cost cuts after giving 'subdued' outlook for 2024 | Reuters",
+          "snippet": "FRANKFURT, April 18 (Reuters) - Bosch (ROBG.UL), the world&#x27;s largest automotive supplier, on Thursday warned of further cost cuts and staff reductions, forecasting <strong>stagnating vehicle production that will keep a lid on profit margins in 2024</strong>.",
+          "url": "https://www.reuters.com/business/autos-transportation/bosch-flags-further-cost-cuts-after-giving-subdued-outlook-2024-2024-04-18/"
+        }
+      ],
+      "Bosch credit rating downgrade OR debt OR liquidity": [
+        {
+          "title": "Global Auto Parts Supplier Robert Bosch GmbH Downgraded To 'A+' On COVID-19 impact; Outlook Negative - AC Investment Inc. | Credit Ratings Analysis-AI Research",
+          "snippet": "We are therefore <strong>lowering our long-term ratings on Bosch and its unsecured debt to &#x27;A+&#x27; from &#x27;AA-&#x27;</strong> and affirming our &#x27;A-1+&#x27; short-term ratings. The negative outlook indicates the possibility of a downgrade if Bosch&#x27; credit metrics and free cash ...",
+          "url": "https://www.ademcetinkaya.com/2020/03/global-auto-parts-supplier-robert-bosch.html"
+        },
+        {
+          "title": "Robert Bosch GmbH Robert Bosch Investment Nederland ...",
+          "snippet": "disputes or critical supplier liquidity bottlenecks and bankruptcies or other factors, could have a negative",
+          "url": "https://assets.bosch.com/media/global/bosch_group/investor_relations/emtn-prospectus.pdf"
+        },
+        {
+          "title": "Investor Relations | Bosch Global",
+          "snippet": "Bosch is rated by the rating agencies Standard &amp; Poor\u2019s and Fitch.",
+          "url": "https://www.bosch.com/company/investor-relations/"
+        },
+        {
+          "title": "Bosch Ltd. Downgraded to Hold Amid Mixed Technicals and Expensive Valuation",
+          "snippet": "Bosch Ltd., a leading player in the Auto Components &amp; Equipments sector, has seen its <strong>investment rating downgraded from Buy to Hold as of 2 November 2026</strong>. This adjustment reflects a nuanced reassessment across four key parameters: quality, ...",
+          "url": "https://www.marketsmojo.com/news/stock-recommendation/bosch-ltd-downgraded-to-hold-amid-mixed-technicals-and-expensive-valuation-4248685"
+        },
+        {
+          "title": "Bosch Ltd. Downgraded to Sell Amid Technical Weakness and Flat Financials",
+          "snippet": "In summary, Bosch Ltd.\u2019s downgrade to a Sell rating reflects a confluence of factors. While the company boasts strong long-term growth, a solid balance sheet, and market leadership, recent quarterly results have been flat, with declining PAT and liquidity concerns.",
+          "url": "https://www.marketsmojo.com/news/stock-recommendation/bosch-ltd-downgraded-to-sell-amid-technical-weakness-and-flat-financials-3843689"
+        }
+      ],
+      "Bosch Group earnings decline results insolvency division": [
+        {
+          "title": "2025 Bosch annual report",
+          "snippet": "At <strong>0.3 billion euros</strong>, free cash ... the decline in earnings, but lower than in the previous year. The focus for the 2026 fiscal year is on implementing the struc-tural measures needed so that they take effect quickly and on continuing the strategy to strengthen our position as a leading technology ...",
+          "url": "https://assets.bosch.com/media/global/bosch_group/our_figures/pdf/bosch-annual-report-2025.pdf"
+        },
+        {
+          "title": "Technology: Bosch's profit collapses - these are the reasons | blue News",
+          "snippet": "According to preliminary figures, <strong>earnings before interest and taxes (EBIT) slumped by a third to 3.2 billion euros last year</strong>, as the company announced in Gerlingen near Stuttgart.",
+          "url": "https://www.bluewin.ch/en/news/boschs-profit-collapses-these-are-the-reasons-2542630.html"
+        },
+        {
+          "title": "Bosch Profit Margin Falls on Weak Car Production, One-off Charges",
+          "snippet": "The German group said its <strong>operating profit margin fell to 4.6% in the first six months of the year, from 5.1% a year ago</strong>. Bosch said stagnant automotive production continued to pressure results, while profitability was also affected by impairment ...",
+          "url": "https://www.globalbankingandfinance.com/bosch-profit-margin-slips-pressured-weak-car-production/"
+        },
+        {
+          "title": "Bosch sees slight profit decline in H1, but affirms full-year guidance | dpa international",
+          "snippet": "However, <strong>earnings before interest and taxes (EBIT) from operations declined from \u20ac2.3 billion to \u20ac2.2 billion</strong>, as special effects from the mobility division weighed on results, Bosch said.",
+          "url": "https://dpa-international.com/economics/urn:newsml:dpa.com:20090101:260923-930-731079/"
+        },
+        {
+          "title": "Bosch sees 2024 operating profit plummet by a third | Reuters",
+          "snippet": "German automotive supplier Robert Bosch (ROBG.UL) said on Friday that its <strong>operating profit plummeted by a third to 3.2 billion euros ($3.32 billion) in 2024</strong>, a reflection of a wider crisis in the automotive and mechanical engineering industries.",
+          "url": "https://www.reuters.com/business/autos-transportation/bosch-sees-2024-operating-profit-plummet-by-third-2025-01-31/"
+        }
+      ]
+    },
+    "legal": {
+      "Robert Bosch GmbH lawsuit OR settlement OR class action": [
+        {
+          "title": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28",
+          "snippet": "approval of this Class Action Settlement Agreement. 2.23. \u201cComplaints\u201d means the Amended Consolidated Consumer Class Action Complaint \u00b7 filed in the Action on September 2, 2016, ECF No. 1804; and the Second Amended Consolidated \u00b7 Reseller Dealership Class Action Complaint filed in the Action on September 2, 2016, ECF No. ... California, San Francisco Division. 2.25. \u201cDefendants\u201d means Robert Bosch GmbH and Robert Bosch LLC",
+          "url": "https://www.boschvwsettlement.com/Content/Documents/Settlement%20Agreement.pdf"
+        },
+        {
+          "title": "Robert Bosch to Pay Out $2.24 Million in Class Action Settlement After 10 year Investigation Into Price Fixing",
+          "snippet": "Consumers have been granted a <strong>$2.24M dollar</strong> settlement with brake manufacturers Robert Bosch GmbH and Robert Bosch LLC to close out a class action lawsuit that accuses the manufacturers of price-fixing, which led to inflated vehicle prices.",
+          "url": "https://topclassactions.com/lawsuit-settlements/consumer-products/auto-news/robert-bosch-to-pay-out-2-24-million-in-class-action-settlement-after-10-year-investigation-into-price-fixing/"
+        },
+        {
+          "title": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28",
+          "snippet": "Amended Consolidated Reseller Dealership Class Action Complaint against the same 13 \u00b7 defendants; the complaint asserts against Bosch claims for RICO, fraud, and unjust enrichment. ... Investigation Robert S. Mueller III as Settlement Master to oversee settlement negotiations",
+          "url": "https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_15-md-02672/pdf/USCOURTS-cand-3_15-md-02672-159.pdf"
+        },
+        {
+          "title": "District Judge Charles R. Breyer | Northern District of California | United States District Court",
+          "snippet": "Courtroom 6 \u2013 17th Floor Upcoming Proceedings &amp; Scheduling Notes Join Zoom Hearing Join Settlement Conference or Closed Hearing",
+          "url": "https://cand.uscourts.gov/judges/breyer-charles-r-crb/in-re-volkswagen-clean-diesel-mdl/bosch-class-settlement-program/settlement-documents-claims-against-robert-bosch-gmbh/"
+        },
+        {
+          "title": "VW Franchise Dealerships $1.67B Class-Action Settlement",
+          "snippet": "In January, 2017, the Court approved a settlement between the franchise dealers and VW that ended VW\u2019s participation in the Lawsuit. <strong>Volkswagen Agreed to pay approximately $1.2 billion in cash to its dealerships and provide other benefits</strong>.",
+          "url": "https://www.hbsslaw.com/cases/vw-franchise-dealerships"
+        }
+      ],
+      "Bosch antitrust OR cartel investigation fine European Commission": [
+        {
+          "title": "Antitrust: Commission fines maritime car carriers and car parts ...",
+          "snippet": "duration. The Commission also applied a <strong>10% fine reduction</strong> for Bosch and Denso, to take into \u00b7 account their lesser involvement in the infringement. ... 10% to the fines imposed in view of the parties&#x27; acknowledgment of their participation in the cartel",
+          "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_18_962/IP_18_962_EN.pdf"
+        },
+        {
+          "title": "ANTITRUST NEWS: Maritime car carriers, car parts suppliers to pay a total of \u20ac546 million under EC cartel settlements",
+          "snippet": "By Gregory Kane, J.D., M.B.A. The European Commission (EC) has fined seven companies a total of <strong>\u20ac546 million</strong> for taking part in four different cartels in the car and truck market, the EC announced today.",
+          "url": "https://www.vitallaw.com/news/antitrust-news-maritime-car-carriers-car-parts-suppliers-to-pay-a-total-of-546-million-under-ec-cartel-settlements/ald01896b914a7cf310009249d8d385ad169408"
+        },
+        {
+          "title": "The European Commission fines two maritime car carriers and four car parts suppliersE UR 546 million in three separate cartel settlements",
+          "snippet": "The cartel consisted in exchanging ... was prompted by an application for immunity submitted by Denso, which avoided a <strong>EUR 1 million</strong> fine....",
+          "url": "https://www.lexgo.be/en/news-and-articles/5016-the-european-commission-fines-two-maritime-car-carriers-and-four-car-parts-supplierse-ur-546-million-in-three-separate-cartel-settlements"
+        },
+        {
+          "title": "Significant Cartel Case Developments In February 2018 - Cartels, Monopolies - European Union",
+          "snippet": "The Commission imposed fines of over <strong>\u20ac 45.8 million</strong> on Bosch and \u20ac 30.2 million on NGK. On 21 February 2018, the European Commission announced it had adopted a settlement decision in which it imposed fines totalling \u20ac 75 million on a number ...",
+          "url": "https://www.mondaq.com/cartels-monopolies/685136/significant-cartel-case-developments-in-february-2018"
+        },
+        {
+          "title": "EU hits car transporters with \u20ac395 mn antitrust fine, ETAuto",
+          "snippet": "... Brussels: The EU today hit four maritime car transporters with a <strong>\u20ac395-million</strong> fine as well as slapping penalties on auto parts manufacturers including Germany&#x27;s Bosch and Continental.",
+          "url": "https://auto.economictimes.indiatimes.com/news/eu-hits-car-transporters-with-395-mn-antitrust-fine/63024991?next=1"
+        }
+      ],
+      "Bosch criminal probe OR prosecutors raid OR bribery corruption allegations": [
+        {
+          "title": "Bosch worked 'hand-in-glove' with VW in emissions fraud: lawyers | Reuters",
+          "snippet": "<strong>Bosch has not been charged with any wrongdoing</strong>. But German prosecutors said in December that they were investigating whether staff at the Stuttgart-based company were involved in the rigging of emissions tests by VW.",
+          "url": "https://www.reuters.com/article/business/bosch-worked-hand-in-glove-with-vw-in-emissions-fraud-lawyers-idUSKCN10S2EI/"
+        },
+        {
+          "title": "Bosch sued over alleged role in VW diesel emissions scandal | Reuters",
+          "snippet": "Reuters reported last month that <strong>federal prosecutors with the U.S. Justice Department are examining whether Bosch knew or participated in Volkswagen&#x27;s years-long efforts to circumvent U.S. diesel emissions tests</strong>, citing people familiar with ...",
+          "url": "https://www.reuters.com/article/volkswagen-emissions-bosch-idINL1N13Q1XV20151201/"
+        },
+        {
+          "title": "Germany's Bosch fined $100 million over diesel scandal | AP News",
+          "snippet": "However, prosecutors said they believe that \u201cthe initiative to integrate and shape the prohibited strategies came from employees of the auto manufacturers.\u201d \u00b7 They said that the fine does not affect ongoing criminal probes of Bosch employees.",
+          "url": "https://apnews.com/article/1a9127e6a4a0471097ffa8a439f6530c"
+        },
+        {
+          "title": "Lawyers Say Bosch Worked 'Hand-in-Glove' with VW in Emissions Fraud | Fortune",
+          "snippet": "<strong>Bosch has not been charged with any wrongdoing</strong>. But German prosecutors said in December that they were investigating whether staff at the Stuttgart-based company were involved in the rigging of emissions tests by VW.",
+          "url": "https://fortune.com/2016/08/19/bosch-vw-diesel-emissions-fraud/"
+        },
+        {
+          "title": "Bosch ordered to pay $2m in Brazil over bribery scheme in labour proceedings - Global Investigations Review",
+          "snippet": "<strong>The German multinational bribed court-appointed experts, including forensic medics and lawyers, in at least 86 cases to misrepresent links between working conditions and employee health</strong>.",
+          "url": "https://globalinvestigationsreview.com/article/bosch-ordered-pay-2m-in-brazil-over-bribery-scheme-in-labour-proceedings"
+        }
+      ]
+    }
+  }
+}

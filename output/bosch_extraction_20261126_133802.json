@@ -1,0 +1,169 @@
+{
+  "supplier_name": "Bosch",
+  "identity_check": {
+    "status": "Unverified",
+    "note": "No supplier context was provided, so the company's identity could not be checked."
+  },
+  "categories": {
+    "labor": {
+      "status": "Flagged",
+      "findings": [
+        {
+          "claim": "Workers at Robert Bosch GmbH sites in Bavaria were set to join IG Metall 24-hour warning strikes amid a failed wage and job-security negotiation in the German metal and electrical sectors.",
+          "source": "https://www.moneycontrol.com/news/business/audi-bmw-plants-face-strikes-as-german-workers-escalate-wage-dispute-14085174.html",
+          "confidence": "High"
+        },
+        {
+          "claim": "Several Bosch plants were reported as set to be shut down by strike action during the German metal and electrical sector pay dispute.",
+          "source": "https://www.yahoo.com/news/world/articles/german-metal-electrical-sectors-hit-171830491.html",
+          "confidence": "High"
+        },
+        {
+          "claim": "Over 25,000 Bosch employees protested across Germany against planned mass job cuts, with more than 10,000 gathering outside company headquarters in Gerlingen near Stuttgart.",
+          "source": "https://www.wsws.org/en/articles/2024/03/24/wwwo-m24.html",
+          "confidence": "Medium"
+        },
+        {
+          "claim": "Bosch plans to cut half its workforce at its Nuremberg site, following workforce protests during an IG Metall national day of action.",
+          "source": "https://www.electrive.com/2026/09/29/bosch-to-cut-half-its-workforce-in-nuremberg/",
+          "confidence": "Medium"
+        },
+        {
+          "claim": "Reports allege worker opposition at Bosch in Schw\u00e4bisch Gm\u00fcnd over cost-cutting and the relocation of commercial vehicle steering system production to Hungary, with the works council accused of pressuring workers into concessions.",
+          "source": "https://www.wsws.org/en/articles/2025/11/28/uptq-n28.html",
+          "confidence": "Low"
+        }
+      ]
+    },
+    "environmental": {
+      "status": "Flagged",
+      "findings": [
+        {
+          "claim": "German prosecutors in Stuttgart imposed a \u20ac90 million ($100 million) fine on Robert Bosch GmbH in 2019 for breaching supervisory duties in connection with supplying engine control software used in the diesel emissions cheating scandal.",
+          "source": "https://apnews.com/article/1a9127e6a4a0471097ffa8a439f6530c",
+          "confidence": "High"
+        },
+        {
+          "claim": "Bosch agreed in 2017 to pay $327.5 million to U.S. consumers as compensation for its role in devising the defeat-device software used by Volkswagen to cheat diesel emissions tests.",
+          "source": "https://www.nytimes.com/2017/02/01/business/bosch-vw-diesel-settlement.html",
+          "confidence": "High"
+        },
+        {
+          "claim": "In November 2022 Bosch agreed to pay $25 million and accept injunctive compliance terms to settle a California Attorney General and California Air Resources Board investigation into its role in the diesel emission cheating scandal.",
+          "source": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-california-air-resources-board-announce-25-million",
+          "confidence": "High"
+        },
+        {
+          "claim": "A consent judgment filed by the New York Attorney General shows Bosch resolved claims under New York air-pollution law brought by a Multistate Working Group of 50 state and territorial attorneys general and environmental agencies investigating vehicle emissions.",
+          "source": "https://ag.ny.gov/sites/default/files/nyag-bosch-consent-judgment.pdf",
+          "confidence": "High"
+        },
+        {
+          "claim": "In November 2022 the environmental group Environmental Action Germany (DUH) alleged, citing leaked internal industry documents, that carmakers and Bosch deliberately deployed emissions technology they knew violated regulatory compliance.",
+          "source": "https://www.reuters.com/business/autos-transportation/environmental-group-alleges-carmakers-bosch-deliberately-manipulated-emissions-2022-11-17/",
+          "confidence": "Medium"
+        }
+      ]
+    },
+    "sanctions": {
+      "status": "Flagged",
+      "findings": [
+        {
+          "claim": "Germany's economy ministry opened an investigation in March 2022 into whether Bosch violated the EU export ban on dual-use goods by exporting them to Russia, following claims that Bosch parts appeared in Russian military vehicles used in the invasion of Ukraine.",
+          "source": "https://www.reuters.com/business/germany-probes-possible-exports-dual-use-goods-by-bosch-spiegel-2022-03-18/",
+          "confidence": "High"
+        },
+        {
+          "claim": "Bosch suspended deliveries of truck components inside Russia and to Russian customers partly because of indications its products were being used for non-civilian purposes in violation of local contracts.",
+          "source": "https://www.dw.com/en/bosch-faces-probe-over-possible-russia-sanctions-violations-report/a-61173586",
+          "confidence": "High"
+        },
+        {
+          "claim": "Bosch agreed to pay $36 million to settle U.S. allegations that it improperly exported technology products to sanctioned Chinese company Huawei, receiving the first DOJ declination under the new corporate enforcement policy.",
+          "source": "https://natlawreview.com/article/bosch-becomes-first-company-receive-doj-declination-under-new-corporate-enforcement",
+          "confidence": "High"
+        },
+        {
+          "claim": "Reporting on a sanctioned Russian fighter-jet manufacturer's continued imports of Western parts cites Bosch acknowledging the need to prevent its products from being used in violation of sanctions at the end of direct or indirect supply chains.",
+          "source": "https://www.rferl.org/a/russia-war-sanctions-western-aircraft-parts/32790317.html",
+          "confidence": "Medium"
+        }
+      ]
+    },
+    "financial": {
+      "status": "Flagged",
+      "findings": [
+        {
+          "claim": "Bosch reported its first loss in a decade of around \u20ac400 million, driven by a \u20ac2.7 billion restructuring charge tied to an additional 13,000 job cuts in its automotive business, with 22,000 job cuts planned overall.",
+          "source": "https://chinacompass.substack.com/p/after-its-first-loss-in-a-decade",
+          "confidence": "Medium"
+        },
+        {
+          "claim": "Bosch's FY2025 profitability declined mainly due to restructuring costs in its Mobility division and German operations, with \u20ac2.7 billion set aside for structural changes and workforce reductions.",
+          "source": "https://globalautoinsight.com/news/robert-bosch-gmbh-fy2025-revenue-profit-analysis",
+          "confidence": "Medium"
+        },
+        {
+          "claim": "Reuters reported that Bosch will miss its 2025 sales and earnings targets, expects a slump in 2025 earnings from tariff and restructuring costs, and will not reach its long-term operating margin target of at least 7% before 2027.",
+          "source": "https://www.reuters.com/business/bosch-miss-sales-earnings-targets-manager-magazin-reports-2026-01-15/",
+          "confidence": "High"
+        },
+        {
+          "claim": "Bosch's 2024 operating profit plummeted by a third to \u20ac3.2 billion, reflecting a wider crisis in the automotive and mechanical engineering industries.",
+          "source": "https://www.reuters.com/business/autos-transportation/bosch-sees-2024-operating-profit-plummet-by-third-2025-01-31/",
+          "confidence": "High"
+        },
+        {
+          "claim": "Bosch's operating profit margin fell to 4.6% in the first half of the year from 5.1% a year earlier, pressured by stagnant automotive production and impairment charges.",
+          "source": "https://www.globalbankingandfinance.com/bosch-profit-margin-slips-pressured-weak-car-production/",
+          "confidence": "Medium"
+        },
+        {
+          "claim": "Bosch warned of further cost cuts and staff reductions after issuing a 'subdued' outlook, forecasting stagnating vehicle production that would keep a lid on profit margins.",
+          "source": "https://www.reuters.com/business/autos-transportation/bosch-flags-further-cost-cuts-after-giving-subdued-outlook-2024-2024-04-18/",
+          "confidence": "High"
+        },
+        {
+          "claim": "Bosch's annual report shows free cash flow of just \u20ac0.3 billion, lower than the previous year, with 2026 focused on implementing structural measures.",
+          "source": "https://assets.bosch.com/media/global/bosch_group/our_figures/pdf/bosch-annual-report-2025.pdf",
+          "confidence": "High"
+        },
+        {
+          "claim": "S&P lowered its long-term ratings on Robert Bosch GmbH and its unsecured debt to 'A+' from 'AA-' with a negative outlook, citing COVID-19 impact.",
+          "source": "https://www.ademcetinkaya.com/2020/03/global-auto-parts-supplier-robert-bosch.html",
+          "confidence": "Low"
+        }
+      ]
+    },
+    "legal": {
+      "status": "Flagged",
+      "findings": [
+        {
+          "claim": "Robert Bosch GmbH and Robert Bosch LLC entered a class action settlement in the In re Volkswagen Clean Diesel MDL (N.D. Cal.), where consumer and dealership complaints asserted RICO, fraud and unjust enrichment claims against Bosch over its alleged role in the VW emissions scandal.",
+          "source": "https://www.boschvwsettlement.com/Content/Documents/Settlement%20Agreement.pdf",
+          "confidence": "High"
+        },
+        {
+          "claim": "German prosecutors fined Bosch $100 million (\u20ac90 million) over its role in supplying engine control software used in the diesel emissions scandal, with criminal probes of Bosch employees continuing.",
+          "source": "https://apnews.com/article/1a9127e6a4a0471097ffa8a439f6530c",
+          "confidence": "High"
+        },
+        {
+          "claim": "The European Commission imposed a cartel fine of over \u20ac45.8 million on Bosch for participation in an automotive parts cartel (with a 10% reduction for lesser involvement and a settlement discount).",
+          "source": "https://www.mondaq.com/cartels-monopolies/685136/significant-cartel-case-developments-in-february-2018",
+          "confidence": "High"
+        },
+        {
+          "claim": "Robert Bosch GmbH and Robert Bosch LLC agreed to pay $2.24 million to settle a US consumer class action alleging price-fixing of vehicle brake components.",
+          "source": "https://topclassactions.com/lawsuit-settlements/consumer-products/auto-news/robert-bosch-to-pay-out-2-24-million-in-class-action-settlement-after-10-year-investigation-into-price-fixing/",
+          "confidence": "Medium"
+        },
+        {
+          "claim": "Bosch was ordered to pay approximately $2 million in Brazil over a bribery scheme in which it allegedly bribed court-appointed experts, including forensic medics and lawyers, in at least 86 labour cases to misrepresent links between working conditions and employee health.",
+          "source": "https://globalinvestigationsreview.com/article/bosch-ordered-pay-2m-in-brazil-over-bribery-scheme-in-labour-proceedings",
+          "confidence": "High"
+        }
+      ]
+    }
+  }
+}

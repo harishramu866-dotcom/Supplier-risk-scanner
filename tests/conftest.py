@@ -1,7 +1,14 @@
 import json
+import os
 from types import SimpleNamespace
 
 import pytest
+
+# Tests must never spend money. This runs before any module calls load_dotenv(), which does not
+# override variables that are already set, so the real keys in .env never reach a test: a call
+# that slips past a fake fails with an authentication error instead of being billed.
+os.environ["ANTHROPIC_API_KEY"] = "sk-ant-test-not-a-real-key"
+os.environ["BRAVE_API_KEY"] = "test-not-a-real-key"
 
 
 class FakeClient:
