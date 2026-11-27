@@ -1,9 +1,10 @@
 """Streamlit dashboard for the supplier risk scanner.
 
 Tab 1 reads every finished report from reports/ and renders an overview
-table plus a per-supplier detail view. Tab 2 runs a new scan with live
-progress and saves its report to reports/.
+(metric cards, a risk donut, a table) plus a per-supplier detail view. Tab 2
+runs a new scan with live progress and saves its report to reports/.
 
+Colors come from dashboard_style.py and the theme from .streamlit/config.toml.
 Run: streamlit run app.py
 """
 
@@ -12,9 +13,22 @@ import html
 import json
 import os
 from pathlib import Path
+from urllib.parse import urlparse
 
+import plotly.graph_objects as go
 import streamlit as st
 
+from dashboard_style import (
+    ACCENT,
+    RISK_LEVELS,
+    RISK_PALETTE,
+    STATUS_TO_RISK,
+    risk_border,
+    risk_fill,
+    risk_level,
+    risk_solid,
+    risk_text,
+)
 from risk_scanner.context import clean_context
 from risk_scanner.scan_runner import ScanRunner
 
@@ -28,15 +42,6 @@ AVATAR_PALETTE = [
     "#14b8a6", "#06b6d4", "#3b82f6", "#6366f1", "#8b5cf6",
     "#d946ef", "#ec4899",
 ]
-
-RISK_COLORS = {
-    "High": {"bg": "#fee2e2", "text": "#b91c1c", "dot": "#ef4444"},
-    "Medium": {"bg": "#fef3c7", "text": "#92400e", "dot": "#f59e0b"},
-    "Low": {"bg": "#dcfce7", "text": "#166534", "dot": "#22c55e"},
-    "Unknown": {"bg": "#e5e7eb", "text": "#374151", "dot": "#9ca3af"},
-}
-
-STATUS_TO_RISK_COLOR = {"Clear": "Low", "Flagged": "High", "Unknown": "Unknown"}
 
 CONFIDENCE_COLORS = {
     "High": {"bg": "#e0e7ff", "text": "#3730a3"},
@@ -67,11 +72,25 @@ CONTEXT_FIELDS = [
     ("parent_company", "Parent company"),
 ]
 
+# Surfaces use translucent grays so they read on both the light and the dark theme.
+CARD_BORDER = "1px solid rgba(127,127,127,.28)"
+CARD_BG = "rgba(127,127,127,.07)"
+LABEL_STYLE = "font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;opacity:.65;"
+
+NO_FINDINGS_TEXT = {
+    "Unknown": "Could not be verified: no usable findings.",
+    "Clear": "Checked: nothing found.",
+}
+
 
 def escape_text(text: str) -> str:
     """HTML-escape text and neutralize '$' (Streamlit's markdown renders $..$ as LaTeX math)
     before embedding LLM- or JSON-sourced text into markdown or raw HTML."""
     return html.escape(str(text), quote=True).replace("$", "&#36;")
+
+
+def as_dict(value) -> dict:
+    return value if isinstance(value, dict) else {}
 
 
 def initials(name: str) -> str:
@@ -94,24 +113,30 @@ def avatar_html(name: str, size: int = 40, font_size: int = 16) -> str:
     )
 
 
-def risk_badge_html(risk: str) -> str:
-    c = RISK_COLORS.get(risk, RISK_COLORS["Unknown"])
-    label = "⚠ Unknown — needs verification" if risk == "Unknown" else risk
+def risk_badge_html(risk: str, compact: bool = False) -> str:
+    """The risk badge. compact drops the ' - needs verification' wording for tight table cells;
+    the hatched fill, dashed border and warning icon still set Unknown apart from Low."""
+    level = risk_level(risk)
+    if level == "Unknown":
+        label = "⚠ Unknown" if compact else "⚠ Unknown — needs verification"
+    else:
+        label = level
+    title = ' title="Unknown: needs verification"' if level == "Unknown" else ""
     return (
-        f'<span style="background:{c["bg"]};color:{c["text"]};padding:4px 12px;'
-        f'border-radius:12px;font-weight:600;font-size:13px;white-space:nowrap;'
+        f'<span{title} style="background:{risk_fill(level)};color:{risk_text(level)};border:{risk_border(level)};'
+        f'padding:3px 12px;border-radius:12px;font-weight:600;font-size:13px;white-space:nowrap;'
         f'display:inline-flex;align-items:center;gap:6px;">'
-        f'<span style="width:8px;height:8px;border-radius:50%;background:{c["dot"]};'
+        f'<span style="width:8px;height:8px;border-radius:50%;background:{risk_solid(level)};'
         f'display:inline-block;"></span>{label}</span>'
     )
 
 
 def status_badge_html(status: str) -> str:
-    c = RISK_COLORS[STATUS_TO_RISK_COLOR.get(status, "Unknown")]
-    label = "⚠ Unknown" if status == "Unknown" else status
+    level = STATUS_TO_RISK.get(status, "Unknown")
+    label = "⚠ Unknown" if level == "Unknown" else status
     return (
-        f'<span style="background:{c["bg"]};color:{c["text"]};padding:3px 10px;'
-        f'border-radius:10px;font-weight:600;font-size:12px;white-space:nowrap;">'
+        f'<span style="background:{risk_fill(level)};color:{risk_text(level)};border:{risk_border(level)};'
+        f'padding:2px 11px;border-radius:999px;font-weight:600;font-size:12px;white-space:nowrap;">'
         f'{label}</span>'
     )
 
@@ -132,8 +157,8 @@ def context_chips_html(context: dict) -> str:
         value = context.get(key)
         if isinstance(value, str) and value.strip():
             chips.append(
-                f'<span style="background:#f3f4f6;color:#374151;padding:4px 10px;border-radius:8px;'
-                f'font-size:13px;"><span style="color:#6b7280;">{label}</span> '
+                f'<span style="background:rgba(127,127,127,.16);color:inherit;padding:4px 10px;border-radius:8px;'
+                f'font-size:13px;"><span style="opacity:.65;">{label}</span> '
                 f'<strong>{escape_text(value)}</strong></span>'
             )
     if not chips:
@@ -147,6 +172,32 @@ def confidence_badge_html(confidence: str) -> str:
         f'<span style="background:{c["bg"]};color:{c["text"]};padding:2px 8px;'
         f'border-radius:8px;font-size:11px;font-weight:600;white-space:nowrap;">'
         f'{confidence} confidence</span>'
+    )
+
+
+def source_domain(url) -> str:
+    """'https://www.reuters.com/a/b' -> 'reuters.com'. Falls back to 'source'."""
+    host = urlparse(str(url)).netloc.lower().removeprefix("www.")
+    return host or "source"
+
+
+def safe_href(url) -> str:
+    """Only http(s) links are clickable; anything else (javascript:, data:, ...) becomes '#'."""
+    return str(url).strip() if urlparse(str(url).strip()).scheme in ("http", "https") else "#"
+
+
+def source_chip_html(finding: dict) -> str:
+    """A link chip: the source's domain plus the finding's confidence."""
+    confidence = finding.get("confidence", "Low")
+    c = CONFIDENCE_COLORS.get(confidence, CONFIDENCE_COLORS["Low"])
+    href = escape_text(safe_href(finding.get("source", "")))
+    return (
+        f'<a href="{href}" target="_blank" rel="noopener noreferrer" '
+        f'style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:inherit;'
+        f'border:1px solid rgba(127,127,127,.4);border-radius:999px;padding:2px 3px 2px 11px;font-size:.78rem;">'
+        f'{escape_text(source_domain(finding.get("source", "")))} ↗'
+        f'<span style="background:{c["bg"]};color:{c["text"]};border-radius:999px;padding:1px 9px;'
+        f'font-weight:600;font-size:.72rem;">{escape_text(confidence)}</span></a>'
     )
 
 
@@ -171,44 +222,117 @@ def reports_mtime_key() -> float:
     return max((p.stat().st_mtime for p in REPORTS_DIR.glob("*.json")), default=0.0)
 
 
+def metric_card_html(label: str, value: int, border: str, note: str = "") -> str:
+    return (
+        f'<div style="border:{CARD_BORDER};border-left:{border};border-radius:14px;background:{CARD_BG};'
+        f'padding:16px 20px;"><div style="{LABEL_STYLE}">{label}</div>'
+        f'<div style="font-size:2.3rem;font-weight:700;line-height:1.15;">{value}</div>'
+        f'<div style="font-size:.82rem;opacity:.65;min-height:1.2em;">{note}</div></div>'
+    )
+
+
+def risk_counts(reports: list[dict]) -> dict:
+    return {level: sum(1 for r in reports if risk_level(r.get("overall_risk")) == level) for level in RISK_LEVELS}
+
+
+def risk_donut(reports: list[dict]):
+    """A donut of how many reports sit at each risk level, or None when there are no reports."""
+    counts = risk_counts(reports)
+    present = [level for level in RISK_LEVELS if counts[level]]
+    if not present:
+        return None
+
+    unknown = RISK_PALETTE["Unknown"]
+    figure = go.Figure(
+        go.Pie(
+            labels=present,
+            values=[counts[level] for level in present],
+            hole=0.62,
+            sort=False,
+            direction="clockwise",
+            textinfo="value",
+            textfont={"size": 15, "color": "#ffffff"},
+            hovertemplate="%{label}: %{value} supplier(s)<extra></extra>",
+            marker={
+                "colors": [risk_solid(level) for level in present],
+                "line": {"color": "rgba(0,0,0,0)", "width": 2},
+                # Unknown is hatched so it cannot be read as one of the flat risk colors.
+                "pattern": {
+                    "shape": ["/" if level == "Unknown" else "" for level in present],
+                    "fgcolor": [risk_solid(level) for level in present],
+                    "bgcolor": [unknown["soft"] if level == "Unknown" else risk_solid(level) for level in present],
+                    "size": 7,
+                    "solidity": 0.5,
+                },
+            },
+        )
+    )
+    figure.update_layout(
+        height=290,
+        margin={"l": 8, "r": 8, "t": 8, "b": 8},
+        paper_bgcolor="rgba(0,0,0,0)",
+        legend={"orientation": "h", "x": 0.5, "xanchor": "center", "y": -0.02},
+        annotations=[
+            {"text": f"<b>{sum(counts.values())}</b><br>scanned", "x": 0.5, "y": 0.5,
+             "showarrow": False, "font": {"size": 18}}
+        ],
+    )
+    return figure
+
+
 def render_overview(reports: list[dict]) -> None:
     st.subheader("Supplier Reports")
 
+    counts = risk_counts(reports)
     total = len(reports)
-    high_count = sum(1 for r in reports if r.get("overall_risk") == "High")
-    unknown_count = sum(1 for r in reports if r.get("overall_risk") == "Unknown")
+    high_note = f"{round(100 * counts['High'] / total)}% of scanned suppliers" if total else ""
 
-    m1, m2, m3 = st.columns(3)
-    m1.metric("Total Suppliers Scanned", total)
-    m2.metric("High Risk", high_count)
-    m3.metric("Unknown Risk", unknown_count)
+    c1, c2, c3 = st.columns(3)
+    c1.markdown(metric_card_html("Total scanned", total, f"5px solid {ACCENT}", "supplier reports"), unsafe_allow_html=True)
+    c2.markdown(metric_card_html("High risk", counts["High"], risk_border("High", 5), high_note), unsafe_allow_html=True)
+    c3.markdown(
+        metric_card_html("Unknown risk", counts["Unknown"], risk_border("Unknown", 5), "needs verification"),
+        unsafe_allow_html=True,
+    )
 
-    st.divider()
+    st.write("")
+    chart_col, table_col = st.columns([1, 2], gap="large")
 
-    selected_risk = st.selectbox("Filter by risk level", ["All", "High", "Medium", "Low", "Unknown"])
-    filtered = reports if selected_risk == "All" else [r for r in reports if r.get("overall_risk") == selected_risk]
+    with chart_col:
+        st.markdown(f'<div style="{LABEL_STYLE}">Risk levels</div>', unsafe_allow_html=True)
+        st.plotly_chart(risk_donut(reports), theme="streamlit", width="stretch", config={"displayModeBar": False})
 
-    if not filtered:
-        st.info("No suppliers match this filter.")
-        return
+    with table_col:
+        selected_risk = st.selectbox("Filter by risk level", ["All", *RISK_LEVELS])
+        filtered = reports if selected_risk == "All" else [r for r in reports if risk_level(r.get("overall_risk")) == selected_risk]
 
-    header = st.columns([0.6, 3, 2, 2, 1])
-    header[1].markdown("**Supplier**")
-    header[2].markdown("**Overall Risk**")
-    header[3].markdown("**Date Scanned**")
+        if not filtered:
+            st.info("No suppliers match this filter.")
+            return
 
-    st.markdown('<hr style="margin:4px 0 8px 0;">', unsafe_allow_html=True)
+        widths = [3.4, 1.9, 1.7, 1]
+        header = st.columns(widths)
+        header[0].markdown("**Supplier**")
+        header[1].markdown("**Risk**")
+        header[2].markdown("**Scanned**")
 
-    for report in filtered:
-        row = st.columns([0.6, 3, 2, 2, 1], vertical_alignment="center")
-        row[0].markdown(avatar_html(report.get("supplier_name", "?"), size=36, font_size=14), unsafe_allow_html=True)
-        row[1].markdown(f"**{escape_text(report.get('supplier_name', 'Unknown supplier'))}**")
-        row[2].markdown(risk_badge_html(report.get("overall_risk", "Unknown")), unsafe_allow_html=True)
-        row[3].write(report.get("search_date", "—"))
-        if row[4].button("View", key=f"view_{report['_path']}"):
-            st.session_state.selected_report_path = report["_path"]
-            st.session_state.view = "detail"
-            st.rerun()
+        st.markdown('<hr style="margin:4px 0 8px 0;">', unsafe_allow_html=True)
+
+        for report in filtered:
+            name = report.get("supplier_name", "Unknown supplier")
+            row = st.columns(widths, vertical_alignment="center")
+            row[0].markdown(
+                f'<div style="display:flex;align-items:center;gap:12px;min-width:0;">'
+                f'{avatar_html(name, size=36, font_size=14)}'
+                f'<strong style="min-width:0;line-height:1.25;">{escape_text(name)}</strong></div>',
+                unsafe_allow_html=True,
+            )
+            row[1].markdown(risk_badge_html(report.get("overall_risk", "Unknown"), compact=True), unsafe_allow_html=True)
+            row[2].write(report.get("search_date", "—"))
+            if row[3].button("View", key=f"view_{report['_path']}"):
+                st.session_state.selected_report_path = report["_path"]
+                st.session_state.view = "detail"
+                st.rerun()
 
 
 def render_detail(reports: list[dict]) -> None:
@@ -235,77 +359,130 @@ def header_badges_html(report: dict) -> str:
     return f'<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">{badges}</div>'
 
 
+def hero_html(report: dict) -> str:
+    """Large avatar, name, risk and identity badges, and the filters (context) the scan used.
+
+    Reports saved before the identity check existed have neither field and simply omit that part.
+    """
+    name = report.get("supplier_name", "Unknown supplier")
+    identity = as_dict(report.get("identity_check"))
+    context = as_dict(report.get("supplier_context"))
+
+    searched_with = ""
+    if identity or context:
+        chips = context_chips_html(context)
+        note = escape_text(identity.get("note", "")) if identity.get("status") != "Ambiguous" else ""
+        if not chips:
+            chips = f'<span style="font-size:.85rem;opacity:.7;">{note or "No supplier context was supplied."}</span>'
+            note = ""
+        searched_with = (
+            f'<div style="margin-top:14px;"><div style="{LABEL_STYLE}margin-bottom:5px;">Searched with</div>{chips}'
+            + (f'<div style="margin-top:6px;font-size:.85rem;opacity:.7;">{note}</div>' if note else "")
+            + "</div>"
+        )
+
+    return (
+        '<div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:26px 28px;border-radius:18px;'
+        f'border:{CARD_BORDER};background:linear-gradient(135deg,rgba(79,70,229,.15),rgba(127,127,127,.05));">'
+        f'{avatar_html(name, size=92, font_size=34)}'
+        '<div style="min-width:240px;flex:1;">'
+        f'<div style="font-size:2rem;font-weight:700;line-height:1.2;">{escape_text(name)}</div>'
+        f'<div style="margin-top:10px;">{header_badges_html(report)}</div>'
+        f'{searched_with}'
+        f'<div style="margin-top:12px;font-size:.85rem;opacity:.65;">Scanned on {escape_text(report.get("search_date", "unknown date"))}</div>'
+        '</div></div>'
+    )
+
+
 def summary_html(report: dict) -> str:
+    """The summary in a highlighted box whose left edge carries the report's risk color."""
+    level = risk_level(report.get("overall_risk"))
     summary = escape_text(report.get("summary", "No summary available."))
-    return f'<div style="font-size:1.05rem;line-height:1.6;font-weight:500;">{summary}</div>'
+    return (
+        f'<div style="padding:18px 22px;border-radius:14px;background:rgba(79,70,229,.09);'
+        f'border:{CARD_BORDER};border-left:{risk_border(level, 6)};">'
+        f'<div style="{LABEL_STYLE}margin-bottom:6px;">Summary</div>'
+        f'<div style="font-size:1.07rem;line-height:1.65;">{summary}</div></div>'
+    )
+
+
+def callout_html(kind: str, title: str, text: str) -> str:
+    """A boxed note. 'warning' is amber; anything else is neutral gray."""
+    color, background, icon = (
+        ("#f59e0b", "rgba(245,158,11,.15)", "⚠") if kind == "warning" else ("#6b7280", "rgba(127,127,127,.10)", "ℹ")
+    )
+    return (
+        f'<div style="margin-top:14px;padding:14px 18px;border-radius:12px;background:{background};'
+        f'border:1px solid {color}66;border-left:5px solid {color};">'
+        f'<div style="font-weight:700;margin-bottom:3px;">{icon} {escape_text(title)}</div>'
+        f'<div style="line-height:1.55;">{text}</div></div>'
+    )
+
+
+def has_unknown_category(report: dict) -> bool:
+    categories = as_dict(report.get("categories"))
+    return any(as_dict(categories.get(name)).get("status", "Unknown") == "Unknown" for name in CATEGORY_ORDER)
+
+
+def completeness_html(report: dict) -> str:
+    """The completeness note: amber when any category is Unknown, neutral otherwise."""
+    note = report.get("data_completeness_note")
+    if not note:
+        return ""
+    kind = "warning" if has_unknown_category(report) else "neutral"
+    return callout_html(kind, "Data completeness", escape_text(note))
+
+
+def category_card_html(name: str, data: dict) -> str:
+    status = data.get("status", "Unknown")
+    level = STATUS_TO_RISK.get(status, "Unknown")
+    findings = [f for f in (data.get("findings") or []) if isinstance(f, dict)]
+
+    if findings:
+        body = "".join(
+            f'<div style="padding:10px 0;border-top:1px solid rgba(127,127,127,.2);">'
+            f'<div style="font-size:.93rem;line-height:1.5;">{escape_text(f.get("claim", ""))}</div>'
+            f'<div style="margin-top:7px;">{source_chip_html(f)}</div></div>'
+            for f in findings
+        )
+        count = f'{len(findings)} finding{"s" if len(findings) != 1 else ""}'
+    else:
+        body = f'<div style="font-size:.9rem;opacity:.7;padding-top:6px;">{NO_FINDINGS_TEXT.get(status, "No findings.")}</div>'
+        count = ""
+
+    return (
+        f'<div style="border:{CARD_BORDER};border-left:{risk_border(level, 6)};border-radius:14px;'
+        f'background:{CARD_BG};padding:16px 20px;">'
+        f'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px;">'
+        f'<div style="font-size:1.12rem;font-weight:700;">{escape_text(name.capitalize())}</div>'
+        f'{status_badge_html(status)}</div>'
+        f'<div style="font-size:.8rem;opacity:.6;min-height:1.1em;margin-bottom:4px;">{count}</div>'
+        f'{body}</div>'
+    )
+
+
+def category_grid_html(report: dict) -> str:
+    categories = as_dict(report.get("categories"))
+    cards = "".join(category_card_html(name, as_dict(categories.get(name))) for name in CATEGORY_ORDER)
+    return f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:16px;">{cards}</div>'
 
 
 def render_report_body(report: dict) -> None:
-    # Reports saved before the identity check existed have neither field; they show as before.
-    identity = report.get("identity_check")
-    identity = identity if isinstance(identity, dict) else {}
-    context = report.get("supplier_context")
-    context = context if isinstance(context, dict) else {}
-
-    header = st.columns([1, 5], vertical_alignment="center")
-    with header[0]:
-        st.markdown(avatar_html(report.get("supplier_name", "?"), size=72, font_size=26), unsafe_allow_html=True)
-    with header[1]:
-        st.markdown(f"## {escape_text(report.get('supplier_name', 'Unknown supplier'))}")
-        st.markdown(header_badges_html(report), unsafe_allow_html=True)
-        st.caption(f"Scanned on {report.get('search_date', 'unknown date')}")
-
+    st.markdown(hero_html(report), unsafe_allow_html=True)
     st.write("")
     st.markdown(summary_html(report), unsafe_allow_html=True)
+    st.markdown(completeness_html(report), unsafe_allow_html=True)
 
-    note = report.get("data_completeness_note")
-    if note:
-        st.warning(escape_text(note))
-
-    identity_note = escape_text(identity.get("note", ""))
+    identity = as_dict(report.get("identity_check"))
     if identity.get("status") == "Ambiguous":
-        st.warning(f"**Identity needs verification.** {identity_note}")
-
-    if identity or context:
-        st.write("")
-        st.markdown("#### Scanned with")
-        chips = context_chips_html(context)
         st.markdown(
-            chips or '<span style="color:#9ca3af;">No supplier context was supplied.</span>',
+            callout_html("warning", "Identity needs verification", escape_text(identity.get("note", ""))),
             unsafe_allow_html=True,
         )
-        if identity_note and identity.get("status") != "Ambiguous":
-            st.caption(identity_note)
 
     st.write("")
     st.markdown("#### Categories")
-
-    categories = report.get("categories", {})
-    for category in CATEGORY_ORDER:
-        cat_data = categories.get(category, {"status": "Unknown", "findings": []})
-        with st.container(border=True):
-            title_row = st.columns([4, 1], vertical_alignment="center")
-            title_row[0].markdown(f"**{category.capitalize()}**")
-            title_row[1].markdown(status_badge_html(cat_data.get("status", "Unknown")), unsafe_allow_html=True)
-
-            findings = cat_data.get("findings", [])
-            if not findings:
-                st.caption("No findings.")
-            else:
-                for finding in findings:
-                    claim = escape_text(finding.get("claim", ""))
-                    source = escape_text(finding.get("source", "#"))
-                    confidence = finding.get("confidence", "Low")
-                    st.markdown(
-                        f'<div style="margin:10px 0;padding-bottom:10px;'
-                        f'border-bottom:1px solid #e5e7eb;">'
-                        f'<div style="margin-bottom:6px;">{claim}</div>'
-                        f'<div style="display:flex;align-items:center;gap:10px;">'
-                        f'{confidence_badge_html(confidence)}'
-                        f'<a href="{source}" target="_blank" style="font-size:12px;">Source ↗</a>'
-                        f'</div></div>',
-                        unsafe_allow_html=True,
-                    )
+    st.markdown(category_grid_html(report), unsafe_allow_html=True)
 
 
 def render_supplier_reports_tab() -> None:

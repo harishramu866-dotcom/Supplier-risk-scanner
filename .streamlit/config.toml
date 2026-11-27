@@ -1,0 +1,26 @@
+# Dashboard theme. Streamlit follows the browser's light or dark setting and uses the matching
+# section below. The four colors named after red/orange/green/gray are the risk palette from
+# dashboard_style.py (High / Medium / Low / Unknown), so Streamlit's own alerts match the badges.
+# The accent is indigo on purpose: a red accent would make ordinary buttons look like High risk.
+
+[theme]
+font = "sans-serif"
+baseRadius = "0.75rem"
+redColor = "#dc2626"
+orangeColor = "#f59e0b"
+greenColor = "#16a34a"
+grayColor = "#6b7280"
+
+[theme.light]
+primaryColor = "#4f46e5"
+backgroundColor = "#f8fafc"
+secondaryBackgroundColor = "#eef1f7"
+textColor = "#111827"
+borderColor = "#d4d9e3"
+
+[theme.dark]
+primaryColor = "#818cf8"
+backgroundColor = "#0e1220"
+secondaryBackgroundColor = "#171d30"
+textColor = "#e5e7eb"
+borderColor = "#2b3350"
